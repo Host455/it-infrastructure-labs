@@ -1,0 +1,8 @@
+PASS: /lab/synthetic/system-01.journal
+PASS: /lab/synthetic/system-02.journal
+Invalid object contents: Bad message
+FAIL: /lab/synthetic/system-03.journal (Bad message)
+Journal file /lab/synthetic/system-04.journal~ is truncated, ignoring file.
+Data object missing from hash table
+FAIL: /lab/synthetic/system-05.journal (Bad message)
+PASS: /lab/synthetic/user-01.journal

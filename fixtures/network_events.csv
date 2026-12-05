@@ -1,0 +1,13 @@
+timestamp,event_type,src_ip,user,action,resource,status
+2026-12-01T09:00:00Z,auth,192.0.2.10,lab-user,failure,ssh,invalid_password
+2026-12-01T09:00:05Z,auth,192.0.2.10,lab-user,failure,ssh,invalid_password
+2026-12-01T09:00:10Z,auth,192.0.2.10,lab-user,failure,ssh,invalid_password
+2026-12-01T09:01:00Z,auth,192.0.2.10,lab-user,success,ssh,ok
+2026-12-01T09:02:00Z,auth,192.0.2.20,lab-admin,success,ssh,ok
+2026-12-01T09:03:00Z,dns,192.0.2.20,lab-admin,query,example.test,NOERROR
+2026-12-01T09:04:00Z,dns,192.0.2.10,lab-user,query,missing.example.test,NXDOMAIN
+2026-12-01T09:05:00Z,dhcp,192.0.2.20,lab-admin,offer,192.0.2.20,ok
+2026-12-01T09:05:01Z,dhcp,192.0.2.20,lab-admin,ack,192.0.2.20,ok
+2026-12-01T09:06:00Z,http,192.0.2.20,lab-admin,GET,/health,200
+2026-12-01T09:07:00Z,http,192.0.2.10,lab-user,GET,/login,401
+2026-12-01T09:07:01Z,http,192.0.2.10,lab-user,GET,/admin,403
