@@ -1,2 +1,49 @@
-# it-infrastructure-labs
-Windows Server, Linux, networking and SOC lab documentation; reproducible defensive Python exercises with sanitized evidence and tests.
+# IT Infrastructure & Security Operations Labs
+
+A practical, entry-level portfolio by Jils Roy: Windows Server and Active Directory, Linux administration, network troubleshooting, and SOC-oriented log analysis. It combines my recorded training and academic work with reproducible demonstrations and reference runbooks.
+
+## Start here
+
+| Case study | What it demonstrates | Evidence |
+| --- | --- | --- |
+| [Windows Server & Active Directory](docs/windows-ad-lab.md) | AD DS, user/group administration, GPO, DNS, domain join diagnostics | Training summary and reproducible validation checklist |
+| [Linux journal integrity investigation](docs/linux-journal-triage.md) | Linux log investigation, evidence preservation and operational triage | Sanitized observation from my 2 December 2026 lab; runnable report utility |
+| [Network support runbook](docs/network-support.md) | TCP/IP, DNS, DHCP, VLAN fundamentals, connectivity troubleshooting | Reference workflow based on hands-on training |
+| [Splunk SIEM & HIDS case study](docs/soc-hids-lab.md) | SPL search, suspicious login triage, file integrity monitoring | Academic project summary; synthetic events and standalone demonstration |
+
+## Try the defensive utilities
+
+Python 3.10+; no third-party Python packages are required.
+
+```bash
+git clone https://github.com/Host455/it-infrastructure-labs.git
+cd it-infrastructure-labs
+python -m unittest discover -s tests -v
+python scripts/journal_verify_report.py fixtures/journal_verify_sample.txt --json
+```
+
+The journal fixture deliberately includes integrity failures; the report exits with code 1 to signal attention is needed. See the [Linux case study](docs/linux-journal-triage.md) for the interpretation and exit codes.
+
+The [HIDS case study](docs/soc-hids-lab.md) includes a second local demo that creates a SHA-256 baseline and detects a changed file.
+
+## Validation
+
+The companion utilities passed all 13 unit tests on 5 December 2026. The reduced journal fixture produced its expected counts, the file-integrity demo reported `ok` then `changed`, and the synthetic CSV's repeated-login count was independently checked. Windows, networking and Splunk instructions are reference runbooks; their full environments were not re-executed during this documentation pass.
+
+## Evidence and scope
+
+- Lab activities and the recorded journal verification observation are based on my training and personal learning records.
+- Runbooks, synthetic fixtures and companion Python utilities were prepared with AI assistance to make the learning exercises reproducible. They are not represented as the original academic application or as independently executed production work.
+- Validation commands in reference runbooks describe checks to reproduce; sample results are labeled. No fabricated screenshots, production metrics or security incidents are claimed.
+- All examples are for systems I own or am authorized to administer. No credentials, raw host logs, actual infrastructure addresses, or private application data are included.
+
+## Repository structure
+
+```text
+docs/       Case studies and troubleshooting runbooks
+fixtures/   Small, synthetic data sets for safe local exercises
+scripts/    Defensive Python learning utilities
+tests/      Automated unit tests
+```
+
+**Career focus:** Junior System Administration, Linux Administration, IT Infrastructure & Support, NOC and SOC L1.

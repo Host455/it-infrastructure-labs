@@ -1,0 +1,17 @@
+# Local environments, credentials and captured evidence
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+*.sqlite3
+*.db
+*.log
+*.pcap
+*.pcapng
+*.journal
+*.journal~
+raw/
+private/
+artifacts/
