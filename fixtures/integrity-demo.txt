@@ -1,0 +1,1 @@
+Synthetic lab file for a local file-integrity demonstration.
