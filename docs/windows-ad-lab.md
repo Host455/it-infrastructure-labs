@@ -60,6 +60,10 @@ gpresult /r
 4. Verify required policy scope and group membership. Check security and system event logs for specific errors.
 5. Record each observed result before changing configuration; escalate unresolved directory or production problems.
 
+## Next lab: account lifecycle review
+
+Apply the account administration concepts to the [read-only AD account review utility](ad-account-audit.md). Practice with fictional account records, reproducible thresholds and tested JSON findings; no live directory access is required.
+
 ## Skills supported
 
 Windows Server, AD DS, RBAC concepts, DNS/DHCP fundamentals, GPO, VMware Workstation, structured troubleshooting and technical documentation.
