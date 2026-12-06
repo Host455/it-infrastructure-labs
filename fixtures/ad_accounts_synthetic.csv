@@ -1,0 +1,11 @@
+account_id,account_kind,enabled,created_utc,last_logon_utc,password_never_expires,expires_utc
+lab-recent,human,true,2026-01-01T00:00:00Z,2026-12-01T00:00:00Z,false,
+lab-stale,human,true,2026-01-01T00:00:00Z,2026-08-01T00:00:00Z,false,
+lab-service,service,true,2025-01-01T00:00:00Z,2026-11-20T00:00:00Z,true,
+lab-expired,human,true,2026-01-01T00:00:00Z,2026-11-15T00:00:00Z,false,2026-12-05T00:00:00Z
+lab-expiring,human,true,2026-01-01T00:00:00Z,2026-12-01T00:00:00Z,false,2026-12-15T00:00:00Z
+lab-no-logon,unknown,true,2026-05-01T00:00:00Z,,false,
+lab-new,human,true,2026-12-01T00:00:00Z,,false,
+lab-disabled,human,false,2026-01-01T00:00:00Z,2026-08-01T00:00:00Z,true,2026-12-05T00:00:00Z
+lab-future,human,true,2026-01-01T00:00:00Z,2026-12-08T00:00:00Z,false,
+lab-boundary,human,true,2026-01-01T00:00:00Z,2026-09-07T00:00:00Z,false,2026-12-20T00:00:00Z

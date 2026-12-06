@@ -1,0 +1,93 @@
+{
+  "status": "needs_review",
+  "as_of_utc": "2026-12-06T00:00:00Z",
+  "thresholds_days": {
+    "stale": 90,
+    "expiry_window": 14
+  },
+  "summary": {
+    "accounts": 10,
+    "enabled": 9,
+    "disabled": 1,
+    "accounts_with_findings": 7,
+    "findings": 8,
+    "findings_by_rule": {
+      "enabled_but_expired": 1,
+      "expiry_due_soon": 2,
+      "future_logon_timestamp": 1,
+      "missing_logon_evidence": 1,
+      "password_expiry_exception": 1,
+      "stale_activity_review": 2
+    }
+  },
+  "findings": [
+    {
+      "account_id": "lab-boundary",
+      "account_kind": "human",
+      "rule": "expiry_due_soon",
+      "category": "lifecycle",
+      "expires_utc": "2026-12-20T00:00:00Z",
+      "whole_days_until_expiry": 14,
+      "review_note": "Confirm the expiration requirement and owner-approved next step."
+    },
+    {
+      "account_id": "lab-boundary",
+      "account_kind": "human",
+      "rule": "stale_activity_review",
+      "category": "activity",
+      "last_logon_utc": "2026-09-07T00:00:00Z",
+      "whole_days_since_logon": 90,
+      "review_note": "Review approximate activity evidence and confirm operational need with the account owner before any change."
+    },
+    {
+      "account_id": "lab-expired",
+      "account_kind": "human",
+      "rule": "enabled_but_expired",
+      "category": "lifecycle",
+      "expires_utc": "2026-12-05T00:00:00Z",
+      "review_note": "Reconcile account lifecycle and owner record. Enabled is not proof of current sign-in eligibility."
+    },
+    {
+      "account_id": "lab-expiring",
+      "account_kind": "human",
+      "rule": "expiry_due_soon",
+      "category": "lifecycle",
+      "expires_utc": "2026-12-15T00:00:00Z",
+      "whole_days_until_expiry": 9,
+      "review_note": "Confirm the expiration requirement and owner-approved next step."
+    },
+    {
+      "account_id": "lab-future",
+      "account_kind": "human",
+      "rule": "future_logon_timestamp",
+      "category": "data_quality",
+      "last_logon_utc": "2026-12-08T00:00:00Z",
+      "review_note": "Review time synchronization and the source snapshot; do not classify this timestamp as stale."
+    },
+    {
+      "account_id": "lab-no-logon",
+      "account_kind": "unknown",
+      "rule": "missing_logon_evidence",
+      "category": "activity",
+      "whole_days_since_creation": 219,
+      "review_note": "No logon timestamp was supplied for an older enabled account. Missing is not proof of never-used."
+    },
+    {
+      "account_id": "lab-service",
+      "account_kind": "service",
+      "rule": "password_expiry_exception",
+      "category": "policy",
+      "review_note": "Check the approved password/service-account policy and documented exception; do not rotate automatically."
+    },
+    {
+      "account_id": "lab-stale",
+      "account_kind": "human",
+      "rule": "stale_activity_review",
+      "category": "activity",
+      "last_logon_utc": "2026-08-01T00:00:00Z",
+      "whole_days_since_logon": 127,
+      "review_note": "Review approximate activity evidence and confirm operational need with the account owner before any change."
+    }
+  ],
+  "scope_note": "Review candidates only; normalized timestamps and account metadata are not proof of compromise or effective access."
+}
