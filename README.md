@@ -7,6 +7,7 @@ A practical, entry-level portfolio by Jils Roy: Windows Server and Active Direct
 | Case study | What it demonstrates | Evidence |
 | --- | --- | --- |
 | [Windows Server & Active Directory](docs/windows-ad-lab.md) | AD DS, user/group administration, GPO, DNS, domain join diagnostics | Training summary and reproducible validation checklist |
+| [AD account lifecycle review](docs/ad-account-audit.md) | Account hygiene, activity/expiry review, evidence validation, Python reporting | Synthetic normalized accounts, real generated JSON, 16 new tests |
 | [Linux journal integrity investigation](docs/linux-journal-triage.md) | Linux log investigation, evidence preservation and operational triage | Sanitized observation from my 2 December 2026 lab; runnable report utility |
 | [Network support runbook](docs/network-support.md) | TCP/IP, DNS, DHCP, VLAN fundamentals, connectivity troubleshooting | Reference workflow based on hands-on training |
 | [Splunk SIEM & HIDS case study](docs/soc-hids-lab.md) | SPL search, suspicious login triage, file integrity monitoring | Academic project summary; synthetic events and standalone demonstration |
@@ -26,9 +27,17 @@ The journal fixture deliberately includes integrity failures; the report exits w
 
 The [HIDS case study](docs/soc-hids-lab.md) includes a second local demo that creates a SHA-256 baseline and detects a changed file.
 
+The [AD account lifecycle review](docs/ad-account-audit.md) is an offline, read-only companion utility:
+
+```bash
+python scripts/ad_account_audit.py fixtures/ad_accounts_synthetic.csv --as-of 2026-12-06T00:00:00Z
+```
+
+The synthetic report returns 8 review findings across 7 fictional accounts (exit 1). It does not connect to AD or change accounts.
+
 ## Validation
 
-The companion utilities passed all 13 unit tests on 5 December 2026. The reduced journal fixture produced its expected counts, the file-integrity demo reported `ok` then `changed`, and the synthetic CSV's repeated-login count was independently checked. Windows, networking and Splunk instructions are reference runbooks; their full environments were not re-executed during this documentation pass.
+The original companion utilities passed 13 unit tests on 5 December 2026. On 6 December, all 29 tests passed (13 original plus 16 new AD-account review tests); the AD report was generated from synthetic input. The reduced journal fixture produced its expected counts, the file-integrity demo reported `ok` then `changed`, and the synthetic CSV's repeated-login count was independently checked. Windows, networking and Splunk instructions are reference runbooks; their full environments were not re-executed during this documentation pass.
 
 ## Evidence and scope
 
