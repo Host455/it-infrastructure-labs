@@ -1,0 +1,58 @@
+{
+  "status": "needs_review",
+  "as_of": "2026-12-07T10:00:00Z",
+  "network": "192.0.2.0/28",
+  "pool_start": "192.0.2.2",
+  "pool_end": "192.0.2.11",
+  "warn_percent": 80,
+  "pool_addresses": 10,
+  "excluded_slots": 1,
+  "reserved_slots_in_pool": 1,
+  "dynamic_capacity": 8,
+  "lease_records": 13,
+  "unexpired_records": 12,
+  "expired_records": 1,
+  "distinct_unexpired_addresses": 11,
+  "claimed_dynamic_slots": 7,
+  "unclaimed_dynamic_slots": 1,
+  "dynamic_utilization_percent": 87.5,
+  "findings": [
+    {
+      "code": "lease_on_excluded_address",
+      "address": "192.0.2.4",
+      "clients": [
+        "lab-excluded"
+      ],
+      "detail": "A client claims an address excluded from this pool."
+    },
+    {
+      "code": "conflicting_active_claims",
+      "address": "192.0.2.8",
+      "clients": [
+        "lab-05",
+        "lab-conflict"
+      ],
+      "detail": "Distinct client aliases claim this unexpired address."
+    },
+    {
+      "code": "lease_outside_pool",
+      "address": "192.0.2.12",
+      "clients": [
+        "lab-outside-pool"
+      ],
+      "detail": "An unexpired claim is outside the pool and reserved addresses."
+    },
+    {
+      "code": "lease_outside_usable_subnet",
+      "address": "198.51.100.7",
+      "clients": [
+        "lab-wrong-subnet"
+      ],
+      "detail": "The claimed address is outside the usable host range."
+    },
+    {
+      "code": "pool_utilization_high",
+      "detail": "Claimed dynamic slots meet or exceed the review threshold."
+    }
+  ]
+}
