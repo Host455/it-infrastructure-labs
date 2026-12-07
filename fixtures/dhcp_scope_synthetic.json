@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-07T10:00:00Z",
+  "scope": {
+    "network": "192.0.2.0/28",
+    "pool_start": "192.0.2.2",
+    "pool_end": "192.0.2.11",
+    "gateway": "192.0.2.1",
+    "excluded_addresses": ["192.0.2.4"],
+    "reservations": {"192.0.2.5": "lab-printer"}
+  },
+  "leases": [
+    {"client": "lab-01", "address": "192.0.2.2", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-02", "address": "192.0.2.3", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-03", "address": "192.0.2.6", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-04", "address": "192.0.2.7", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-05", "address": "192.0.2.8", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-06", "address": "192.0.2.9", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-07", "address": "192.0.2.10", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-conflict", "address": "192.0.2.8", "expires": "2026-12-07T11:00:00Z"},
+    {"client": "lab-printer", "address": "192.0.2.5", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-excluded", "address": "192.0.2.4", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-outside-pool", "address": "192.0.2.12", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-wrong-subnet", "address": "198.51.100.7", "expires": "2026-12-07T12:00:00Z"},
+    {"client": "lab-old", "address": "192.0.2.11", "expires": "2026-12-07T10:00:00Z"}
+  ]
+}
