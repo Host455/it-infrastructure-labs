@@ -31,6 +31,8 @@ Replace angle-bracket placeholders with the hostnames and addresses of systems y
 
 ## Packet analysis in a lab
 
+For a focused, executable exercise on DHCP lease conflicts, address-pool capacity, exclusions and reservations, see the [DHCP scope and lease health check](dhcp-scope-audit.md). It includes synthetic data and a 20-minute offline lab.
+
 Useful Wireshark display filters include `dns`, `dhcp`, `icmp`, and `tcp.flags.syn == 1 && tcp.flags.ack == 0`. Capture only traffic from an authorized isolated lab interface. Use the filters to identify request/response pairs and connectivity symptoms. Do not publish captures containing user data, addresses, tokens or other private information.
 
 **Evidence status:** practice areas are based on training records. The incident and diagnostic table are reference exercises, not results from a live customer network.
