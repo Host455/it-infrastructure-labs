@@ -11,6 +11,7 @@ A practical, entry-level portfolio by Jils Roy: Windows Server and Active Direct
 | [Linux journal integrity investigation](docs/linux-journal-triage.md) | Linux log investigation, evidence preservation and operational triage | Sanitized observation from my 2 December 2026 lab; runnable report utility |
 | [Network support runbook](docs/network-support.md) | TCP/IP, DNS, DHCP, VLAN fundamentals, connectivity troubleshooting | Reference workflow based on hands-on training |
 | [DHCP scope and lease health check](docs/dhcp-scope-audit.md) | IPv4 scope capacity, address conflicts, lease expiry, exclusions and reservations | Synthetic snapshot, generated JSON report, 20 automated tests |
+| [Switch port and VLAN drift audit](docs/switch-port-audit.md) | Access/trunk modes, administrative and link states, native and allowed VLANs, configuration drift | Fictional switch snapshot, generated JSON report, 25 automated tests |
 | [Splunk SIEM & HIDS case study](docs/soc-hids-lab.md) | SPL search, suspicious login triage, file integrity monitoring | Academic project summary; synthetic events and standalone demonstration |
 
 ## Try the defensive utilities
@@ -44,11 +45,21 @@ python scripts/dhcp_scope_audit.py fixtures/dhcp_scope_synthetic.json
 
 The sample has eight general-client slots, seven distinct occupied slots (87.5% utilization) and five review findings (exit 1). Follow the case study to simulate resolving a duplicate claim and see the resulting capacity pressure.
 
+The [switch port and VLAN drift audit](docs/switch-port-audit.md) compares intended and observed Layer 2 settings offline:
+
+```bash
+python scripts/switch_port_audit.py fixtures/switch_ports_synthetic.json
+```
+
+The sample produces nine review findings (exit 1). The learning exercise simulates two configuration corrections, leaving five findings, then verifies a matching synthetic snapshot with zero findings (exit 0). No live devices are contacted or changed.
+
 ## Validation
 
 The original companion utilities passed 13 unit tests on 5 December 2026. On 6 December, all 29 tests passed (13 original plus 16 new AD-account review tests); the AD report was generated from synthetic input. The reduced journal fixture produced its expected counts, the file-integrity demo reported `ok` then `changed`, and the synthetic CSV's repeated-login count was independently checked. Windows, networking and Splunk instructions are reference runbooks; their full environments were not re-executed during this documentation pass.
 
 On 7 December 2026, all **49 tests passed** (29 prior plus 20 new DHCP-review tests) in a separate Python 3.12 validation environment. The DHCP example is reproduced from a fictional scope snapshot, including the threshold and simulated duplicate-claim reassignment exercises.
+
+On 8 December 2026, all **74 tests passed** (49 prior plus 25 new switch-port review tests) in a separate Python 3.12.16 environment. The switch-audit report is generated from a fictional baseline and observation; the partial-correction and fully matching examples verify the expected finding counts. Live switch administration and production troubleshooting were not executed.
 
 ## Evidence and scope
 
