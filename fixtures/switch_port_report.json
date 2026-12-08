@@ -1,0 +1,98 @@
+{
+  "status": "needs_review",
+  "baseline_ports": 8,
+  "observed_ports": 8,
+  "matched_ports": 7,
+  "matched_ports_without_findings": 2,
+  "finding_count": 9,
+  "findings": [
+    {
+      "port": "Gi1/0/1",
+      "code": "access_vlan_mismatch",
+      "expected": 10,
+      "observed": 20,
+      "next_check": "Check the endpoint's approved access VLAN and VLAN membership."
+    },
+    {
+      "port": "Gi1/0/2",
+      "code": "expected_link_down",
+      "expected": true,
+      "observed": false,
+      "next_check": "Check the connected device, cable, link LEDs and interface errors."
+    },
+    {
+      "port": "Gi1/0/24",
+      "code": "native_vlan_mismatch",
+      "expected": 99,
+      "observed": 1,
+      "next_check": "Compare native VLAN settings at both ends of the trunk."
+    },
+    {
+      "port": "Gi1/0/24",
+      "code": "missing_allowed_vlans",
+      "expected": [
+        10,
+        20,
+        99
+      ],
+      "observed": [
+        1,
+        10,
+        30,
+        99
+      ],
+      "affected_vlans": [
+        20
+      ],
+      "next_check": "Check the allowed VLAN list at both ends of the trunk."
+    },
+    {
+      "port": "Gi1/0/24",
+      "code": "unexpected_allowed_vlans",
+      "expected": [
+        10,
+        20,
+        99
+      ],
+      "observed": [
+        1,
+        10,
+        30,
+        99
+      ],
+      "affected_vlans": [
+        1,
+        30
+      ],
+      "next_check": "Confirm whether the extra VLANs are authorized on the trunk."
+    },
+    {
+      "port": "Gi1/0/5",
+      "code": "port_mode_mismatch",
+      "expected": "access",
+      "observed": "trunk",
+      "next_check": "Confirm whether the connection should be access or trunk."
+    },
+    {
+      "port": "Gi1/0/6",
+      "code": "missing_observation",
+      "expected": "observed port entry",
+      "observed": null,
+      "next_check": "Collect the missing interface's status and configuration."
+    },
+    {
+      "port": "Gi1/0/7",
+      "code": "unbaselined_port",
+      "expected": "port in approved baseline",
+      "observed": "present without baseline",
+      "next_check": "Confirm the port's purpose and approved configuration."
+    },
+    {
+      "port": "Gi1/0/8",
+      "code": "admin_state_mismatch",
+      "expected": true,
+      "observed": false,
+      "next_check": "Check intended shutdown state and the change record."
+    }
+  ]
+}
