@@ -1,0 +1,29 @@
+{
+  "before": {
+    "status": "live_not_ready",
+    "checks": {
+      "live": {
+        "state": "ok",
+        "http_status": 200
+      },
+      "ready": {
+        "state": "not_ready",
+        "http_status": 503
+      }
+    }
+  },
+  "after": {
+    "status": "checks_passed",
+    "checks": {
+      "live": {
+        "state": "ok",
+        "http_status": 200
+      },
+      "ready": {
+        "state": "ok",
+        "http_status": 200
+      }
+    }
+  },
+  "expected_transition": true
+}
