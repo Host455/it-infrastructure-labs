@@ -12,6 +12,7 @@ A practical, entry-level portfolio by Jils Roy: Windows Server and Active Direct
 | [Network support runbook](docs/network-support.md) | TCP/IP, DNS, DHCP, VLAN fundamentals, connectivity troubleshooting | Reference workflow based on hands-on training |
 | [DHCP scope and lease health check](docs/dhcp-scope-audit.md) | IPv4 scope capacity, address conflicts, lease expiry, exclusions and reservations | Synthetic snapshot, generated JSON report, 20 automated tests |
 | [Switch port and VLAN drift audit](docs/switch-port-audit.md) | Access/trunk modes, administrative and link states, native and allowed VLANs, configuration drift | Fictional switch snapshot, generated JSON report, 25 automated tests |
+| [HTTP liveness and readiness troubleshooting](docs/service-health-lab.md) | Loopback HTTP probing, status and exit-code interpretation, simulated dependency recovery, Docker healthcheck concepts | Live synthetic HTTP demo, generated JSON report, 21 automated tests |
 | [Splunk SIEM & HIDS case study](docs/soc-hids-lab.md) | SPL search, suspicious login triage, file integrity monitoring | Academic project summary; synthetic events and standalone demonstration |
 
 ## Try the defensive utilities
@@ -53,6 +54,14 @@ python scripts/switch_port_audit.py fixtures/switch_ports_synthetic.json
 
 The sample produces nine review findings (exit 1). The learning exercise simulates two configuration corrections, leaving five findings, then verifies a matching synthetic snapshot with zero findings (exit 0). No live devices are contacted or changed.
 
+The [HTTP liveness and readiness lab](docs/service-health-lab.md) runs a real, disposable loopback HTTP service:
+
+```bash
+python3 scripts/service_health_lab.py demo
+```
+
+The generated report shows liveness HTTP 200 with readiness HTTP 503 before a simulated dependency becomes ready, followed by HTTP 200 for both without restarting the demo. `demo` exits 0 when the expected transition is reproduced. A 20-minute personal exercise and optional Docker healthcheck procedure are documented; the Docker procedure was not executed in the validation environment.
+
 ## Validation
 
 The original companion utilities passed 13 unit tests on 5 December 2026. On 6 December, all 29 tests passed (13 original plus 16 new AD-account review tests); the AD report was generated from synthetic input. The reduced journal fixture produced its expected counts, the file-integrity demo reported `ok` then `changed`, and the synthetic CSV's repeated-login count was independently checked. Windows, networking and Splunk instructions are reference runbooks; their full environments were not re-executed during this documentation pass.
@@ -60,6 +69,8 @@ The original companion utilities passed 13 unit tests on 5 December 2026. On 6 D
 On 7 December 2026, all **49 tests passed** (29 prior plus 20 new DHCP-review tests) in a separate Python 3.12 validation environment. The DHCP example is reproduced from a fictional scope snapshot, including the threshold and simulated duplicate-claim reassignment exercises.
 
 On 8 December 2026, all **74 tests passed** (49 prior plus 25 new switch-port review tests) in a separate Python 3.12.16 environment. The switch-audit report is generated from a fictional baseline and observation; the partial-correction and fully matching examples verify the expected finding counts. Live switch administration and production troubleshooting were not executed.
+
+On 9 December 2026, all **95 tests passed** (74 prior plus 21 new service-health tests) in a separate Python 3.12.16 Linux validation environment. The new demo report comes from actual loopback HTTP requests against a synthetic service, and a separate CLI smoke test confirmed the readiness change without restarting it. Docker was unavailable in that environment; the optional container exercise remains to be reproduced. No production deployment or independent completion by the portfolio owner is claimed.
 
 ## Evidence and scope
 
