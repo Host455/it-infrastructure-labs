@@ -1,0 +1,59 @@
+{
+  "as_of": "2026-01-15T10:00:00Z",
+  "tickets": [
+    {
+      "id": "LAB-001",
+      "category": "network",
+      "impact": "high",
+      "urgency": "high",
+      "opened_at": "2026-01-15T09:40:00Z",
+      "first_response_at": null,
+      "resolved_at": null
+    },
+    {
+      "id": "LAB-002",
+      "category": "identity",
+      "impact": "medium",
+      "urgency": "high",
+      "opened_at": "2026-01-15T09:05:00Z",
+      "first_response_at": null,
+      "resolved_at": null
+    },
+    {
+      "id": "LAB-003",
+      "category": "endpoint",
+      "impact": "low",
+      "urgency": "low",
+      "opened_at": "2026-01-15T08:00:00Z",
+      "first_response_at": null,
+      "resolved_at": null
+    },
+    {
+      "id": "LAB-004",
+      "category": "application",
+      "impact": "high",
+      "urgency": "medium",
+      "opened_at": "2026-01-15T08:30:00Z",
+      "first_response_at": "2026-01-15T08:45:00Z",
+      "resolved_at": null
+    },
+    {
+      "id": "LAB-005",
+      "category": "security",
+      "impact": "medium",
+      "urgency": "medium",
+      "opened_at": "2026-01-15T05:30:00Z",
+      "first_response_at": "2026-01-15T09:40:00Z",
+      "resolved_at": "2026-01-15T09:50:00Z"
+    },
+    {
+      "id": "LAB-006",
+      "category": "linux",
+      "impact": "low",
+      "urgency": "high",
+      "opened_at": "2026-01-15T06:00:00Z",
+      "first_response_at": null,
+      "resolved_at": null
+    }
+  ]
+}
