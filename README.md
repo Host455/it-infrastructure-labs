@@ -14,11 +14,12 @@ A practical, entry-level portfolio by Jils Roy: Windows Server and Active Direct
 | [Switch port and VLAN drift audit](docs/switch-port-audit.md) | Access/trunk modes, administrative and link states, native and allowed VLANs, configuration drift | Fictional switch snapshot, generated JSON report, 25 automated tests |
 | [HTTP liveness and readiness troubleshooting](docs/service-health-lab.md) | Loopback HTTP probing, status and exit-code interpretation, simulated dependency recovery, Docker healthcheck concepts | Live synthetic HTTP demo, generated JSON report, 21 automated tests |
 | [Service desk incident triage & first-response SLA](docs/service-desk-triage.md) | Impact/urgency prioritization, timezone-aware response deadlines, ticket lifecycle and escalation reasoning | Fictional tickets, generated JSON report and 24 automated tests |
+| [TLS certificate trust, identity & renewal triage](docs/tls-certificate-audit.md) | X.509 trust chain, SAN/hostname, certificate purpose, expiry and diagnostic exit codes | Four fictional public certificates, actual seven-case OpenSSL report and 31 automated tests |
 | [Splunk SIEM & HIDS case study](docs/soc-hids-lab.md) | SPL search, suspicious login triage, file integrity monitoring | Academic project summary; synthetic events and standalone demonstration |
 
 ## Try the defensive utilities
 
-Python 3.10+; no third-party Python packages are required.
+Python 3.10+; no third-party Python packages are required. The TLS certificate lab and its integration tests also require the OpenSSL 3.x or newer command-line tool.
 
 ```bash
 git clone https://github.com/Host455/it-infrastructure-labs.git
@@ -71,6 +72,14 @@ python3 scripts/service_desk_triage.py fixtures/service_desk_tickets_synthetic.j
 
 The fixture has four tickets awaiting their first response (sorted by priority and deadline), one responded but unresolved ticket and one resolved ticket with a historical late response. The sample exits 1 for review-worthy SLA states. The 20-minute exercise demonstrates that timely acknowledgement changes the response queue but does not establish resolution. No ServiceNow, Jira or live ticketing system is connected.
 
+The [TLS certificate triage lab](docs/tls-certificate-audit.md) performs actual offline cryptographic path, server-purpose and DNS hostname verification using fictional public certificates:
+
+```bash
+python3 scripts/tls_cert_audit.py demo
+```
+
+All seven simulated cases reproduce the expected healthy, missing-intermediate, wrong-hostname, renewal-window, expired, not-yet-valid and client-only certificate outcomes. The demo exits 0 when all scenarios match; individual review findings return exit 1 when using the `check` command. No network requests, private keys or trust-store changes are involved. The guide includes a 20-minute personal exercise.
+
 ## Validation
 
 The original companion utilities passed 13 unit tests on 5 December 2026. On 6 December, all 29 tests passed (13 original plus 16 new AD-account review tests); the AD report was generated from synthetic input. The reduced journal fixture produced its expected counts, the file-integrity demo reported `ok` then `changed`, and the synthetic CSV's repeated-login count was independently checked. Windows, networking and Splunk instructions are reference runbooks; their full environments were not re-executed during this documentation pass.
@@ -82,6 +91,8 @@ On 8 December 2026, all **74 tests passed** (49 prior plus 25 new switch-port re
 On 9 December 2026, all **95 tests passed** (74 prior plus 21 new service-health tests) in a separate Python 3.12.16 Linux validation environment. The new demo report comes from actual loopback HTTP requests against a synthetic service, and a separate CLI smoke test confirmed the readiness change without restarting it. Docker was unavailable in that environment; the optional container exercise remains to be reproduced. No production deployment or independent completion by the portfolio owner is claimed.
 
 On 10 December 2026, all **119 tests passed** (95 prior plus 24 new service-desk triage tests) in a separate Python 3.12.16 Linux validation environment. The new report was generated from six synthetic tickets using the documented training policy; the CLI and the simulated no-action versus timely-response scenarios were verified. This is an offline AI-assisted exercise, not production ITSM integration or independent completion by the portfolio owner.
+
+On 11 December 2026, all **150 tests passed** (119 prior plus 31 new TLS-certificate tests) in a separate Linux validation environment with Python 3.12.16 and OpenSSL 3.5.10. The seven-case demonstration used real OpenSSL verification of fictional public certificates at fixed times and generated the committed JSON report. No private keys, real endpoints, production deployments or independent owner completion are claimed.
 
 ## Evidence and scope
 

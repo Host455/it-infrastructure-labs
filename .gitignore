@@ -15,3 +15,11 @@ venv/
 raw/
 private/
 artifacts/
+
+# TLS lab key material; generated keys must remain outside the repository.
+*.key
+*.key.pem
+*-key.pem
+*.p12
+*.pfx
+*.csr

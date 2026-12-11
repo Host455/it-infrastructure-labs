@@ -1,0 +1,274 @@
+{
+  "fixture": "fictional public certificates; no network connections",
+  "cases": [
+    {
+      "case": "healthy",
+      "expected": {
+        "leaf_validity": "valid",
+        "chain_and_server_purpose": "pass",
+        "hostname_verification": "pass",
+        "result": "pass",
+        "openssl_error_code": null
+      },
+      "matched": true,
+      "report": {
+        "as_of": "2026-12-11T00:00:00Z",
+        "expected_dns_name": "web.lab.test",
+        "leaf_validity": {
+          "not_before": "2026-12-01T00:00:00Z",
+          "not_after": "2027-02-01T00:00:00Z",
+          "seconds_remaining": 4492800,
+          "renewal_warning_days": 30,
+          "status": "valid"
+        },
+        "chain_and_server_purpose": {
+          "status": "pass",
+          "errors": []
+        },
+        "hostname_verification": {
+          "status": "pass",
+          "errors": []
+        },
+        "findings": [],
+        "result": "pass"
+      }
+    },
+    {
+      "case": "missing_intermediate",
+      "expected": {
+        "leaf_validity": "valid",
+        "chain_and_server_purpose": "fail",
+        "hostname_verification": "not_checked",
+        "result": "review",
+        "openssl_error_code": 20
+      },
+      "matched": true,
+      "report": {
+        "as_of": "2026-12-11T00:00:00Z",
+        "expected_dns_name": "web.lab.test",
+        "leaf_validity": {
+          "not_before": "2026-12-01T00:00:00Z",
+          "not_after": "2027-02-01T00:00:00Z",
+          "seconds_remaining": 4492800,
+          "renewal_warning_days": 30,
+          "status": "valid"
+        },
+        "chain_and_server_purpose": {
+          "status": "fail",
+          "errors": [
+            {
+              "code": 20,
+              "depth": 0,
+              "description": "unable to get local issuer certificate"
+            }
+          ]
+        },
+        "hostname_verification": {
+          "status": "not_checked",
+          "errors": []
+        },
+        "findings": [
+          "chain_or_server_purpose_failed"
+        ],
+        "result": "review"
+      }
+    },
+    {
+      "case": "hostname_mismatch",
+      "expected": {
+        "leaf_validity": "valid",
+        "chain_and_server_purpose": "pass",
+        "hostname_verification": "fail",
+        "result": "review",
+        "openssl_error_code": 62
+      },
+      "matched": true,
+      "report": {
+        "as_of": "2026-12-11T00:00:00Z",
+        "expected_dns_name": "other.lab.test",
+        "leaf_validity": {
+          "not_before": "2026-12-01T00:00:00Z",
+          "not_after": "2027-02-01T00:00:00Z",
+          "seconds_remaining": 4492800,
+          "renewal_warning_days": 30,
+          "status": "valid"
+        },
+        "chain_and_server_purpose": {
+          "status": "pass",
+          "errors": []
+        },
+        "hostname_verification": {
+          "status": "fail",
+          "errors": [
+            {
+              "code": 62,
+              "depth": 0,
+              "description": "hostname mismatch"
+            }
+          ]
+        },
+        "findings": [
+          "hostname_verification_failed"
+        ],
+        "result": "review"
+      }
+    },
+    {
+      "case": "renewal_window",
+      "expected": {
+        "leaf_validity": "renewal_due",
+        "chain_and_server_purpose": "pass",
+        "hostname_verification": "pass",
+        "result": "review",
+        "openssl_error_code": null
+      },
+      "matched": true,
+      "report": {
+        "as_of": "2027-01-02T00:00:00Z",
+        "expected_dns_name": "web.lab.test",
+        "leaf_validity": {
+          "not_before": "2026-12-01T00:00:00Z",
+          "not_after": "2027-02-01T00:00:00Z",
+          "seconds_remaining": 2592000,
+          "renewal_warning_days": 30,
+          "status": "renewal_due"
+        },
+        "chain_and_server_purpose": {
+          "status": "pass",
+          "errors": []
+        },
+        "hostname_verification": {
+          "status": "pass",
+          "errors": []
+        },
+        "findings": [
+          "leaf_renewal_due"
+        ],
+        "result": "review"
+      }
+    },
+    {
+      "case": "expired",
+      "expected": {
+        "leaf_validity": "expired",
+        "chain_and_server_purpose": "fail",
+        "hostname_verification": "not_checked",
+        "result": "review",
+        "openssl_error_code": 10
+      },
+      "matched": true,
+      "report": {
+        "as_of": "2027-02-01T00:00:00Z",
+        "expected_dns_name": "web.lab.test",
+        "leaf_validity": {
+          "not_before": "2026-12-01T00:00:00Z",
+          "not_after": "2027-02-01T00:00:00Z",
+          "seconds_remaining": 0,
+          "renewal_warning_days": 30,
+          "status": "expired"
+        },
+        "chain_and_server_purpose": {
+          "status": "fail",
+          "errors": [
+            {
+              "code": 10,
+              "depth": 0,
+              "description": "certificate has expired"
+            }
+          ]
+        },
+        "hostname_verification": {
+          "status": "not_checked",
+          "errors": []
+        },
+        "findings": [
+          "leaf_expired",
+          "chain_or_server_purpose_failed"
+        ],
+        "result": "review"
+      }
+    },
+    {
+      "case": "not_yet_valid",
+      "expected": {
+        "leaf_validity": "not_yet_valid",
+        "chain_and_server_purpose": "fail",
+        "hostname_verification": "not_checked",
+        "result": "review",
+        "openssl_error_code": 9
+      },
+      "matched": true,
+      "report": {
+        "as_of": "2026-11-30T00:00:00Z",
+        "expected_dns_name": "web.lab.test",
+        "leaf_validity": {
+          "not_before": "2026-12-01T00:00:00Z",
+          "not_after": "2027-02-01T00:00:00Z",
+          "seconds_remaining": 5443200,
+          "renewal_warning_days": 30,
+          "status": "not_yet_valid"
+        },
+        "chain_and_server_purpose": {
+          "status": "fail",
+          "errors": [
+            {
+              "code": 9,
+              "depth": 0,
+              "description": "certificate is not yet valid"
+            }
+          ]
+        },
+        "hostname_verification": {
+          "status": "not_checked",
+          "errors": []
+        },
+        "findings": [
+          "leaf_not_yet_valid",
+          "chain_or_server_purpose_failed"
+        ],
+        "result": "review"
+      }
+    },
+    {
+      "case": "wrong_certificate_purpose",
+      "expected": {
+        "leaf_validity": "valid",
+        "chain_and_server_purpose": "fail",
+        "hostname_verification": "not_checked",
+        "result": "review",
+        "openssl_error_code": 26
+      },
+      "matched": true,
+      "report": {
+        "as_of": "2026-12-11T00:00:00Z",
+        "expected_dns_name": "web.lab.test",
+        "leaf_validity": {
+          "not_before": "2026-12-01T00:00:00Z",
+          "not_after": "2027-02-01T00:00:00Z",
+          "seconds_remaining": 4492800,
+          "renewal_warning_days": 30,
+          "status": "valid"
+        },
+        "chain_and_server_purpose": {
+          "status": "fail",
+          "errors": [
+            {
+              "code": 26,
+              "depth": 0,
+              "description": "unsuitable certificate purpose"
+            }
+          ]
+        },
+        "hostname_verification": {
+          "status": "not_checked",
+          "errors": []
+        },
+        "findings": [
+          "chain_or_server_purpose_failed"
+        ],
+        "result": "review"
+      }
+    }
+  ],
+  "all_expected": true
+}
