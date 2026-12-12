@@ -1,0 +1,21 @@
+{
+  "required_through": 3,
+  "source_final_through": 4,
+  "scenarios": [
+    {
+      "name": "online-snapshot",
+      "method": "online",
+      "snapshot_through": 3
+    },
+    {
+      "name": "main-file-copy",
+      "method": "main-file-only",
+      "snapshot_through": 3
+    },
+    {
+      "name": "truncated-snapshot",
+      "method": "truncated-online",
+      "snapshot_through": 3
+    }
+  ]
+}
