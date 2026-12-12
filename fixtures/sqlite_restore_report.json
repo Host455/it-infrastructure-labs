@@ -1,0 +1,42 @@
+{
+  "required_through": 3,
+  "counts": {
+    "verified": 1,
+    "needs_review": 2
+  },
+  "scenarios": [
+    {
+      "name": "online-snapshot",
+      "method": "online",
+      "source_through_at_snapshot": 3,
+      "source_wal_contains_frames": true,
+      "source_through_after_restore": 4,
+      "status": "verified",
+      "integrity_check": "ok",
+      "restored_count": 3,
+      "restored_through": 3
+    },
+    {
+      "name": "main-file-copy",
+      "method": "main-file-only",
+      "source_through_at_snapshot": 3,
+      "source_wal_contains_frames": true,
+      "source_through_after_restore": 4,
+      "status": "behind_required_checkpoint",
+      "integrity_check": "ok",
+      "restored_count": 1,
+      "restored_through": 1
+    },
+    {
+      "name": "truncated-snapshot",
+      "method": "truncated-online",
+      "source_through_at_snapshot": 3,
+      "source_wal_contains_frames": true,
+      "source_through_after_restore": 4,
+      "status": "restore_failed",
+      "integrity_check": "not_run",
+      "restored_count": null,
+      "restored_through": null
+    }
+  ]
+}
