@@ -15,6 +15,7 @@ A practical, entry-level portfolio by Jils Roy: Windows Server and Active Direct
 | [HTTP liveness and readiness troubleshooting](docs/service-health-lab.md) | Loopback HTTP probing, status and exit-code interpretation, simulated dependency recovery, Docker healthcheck concepts | Live synthetic HTTP demo, generated JSON report, 21 automated tests |
 | [Service desk incident triage & first-response SLA](docs/service-desk-triage.md) | Impact/urgency prioritization, timezone-aware response deadlines, ticket lifecycle and escalation reasoning | Fictional tickets, generated JSON report and 24 automated tests |
 | [TLS certificate trust, identity & renewal triage](docs/tls-certificate-audit.md) | X.509 trust chain, SAN/hostname, certificate purpose, expiry and diagnostic exit codes | Four fictional public certificates, actual seven-case OpenSSL report and 31 automated tests |
+| [SQLite backup and restore validation](docs/sqlite-restore-drill.md) | WAL-aware snapshots, isolated restores, structural integrity and recovery checkpoint checks | Actual three-scenario SQLite report and 18 automated tests |
 | [Splunk SIEM & HIDS case study](docs/soc-hids-lab.md) | SPL search, suspicious login triage, file integrity monitoring | Academic project summary; synthetic events and standalone demonstration |
 
 ## Try the defensive utilities
@@ -80,6 +81,14 @@ python3 scripts/tls_cert_audit.py demo
 
 All seven simulated cases reproduce the expected healthy, missing-intermediate, wrong-hostname, renewal-window, expired, not-yet-valid and client-only certificate outcomes. The demo exits 0 when all scenarios match; individual review findings return exit 1 when using the `check` command. No network requests, private keys or trust-store changes are involved. The guide includes a 20-minute personal exercise.
 
+The [SQLite backup and restore drill](docs/sqlite-restore-drill.md) creates and restores a fictional transaction ledger in temporary local files:
+
+```bash
+python3 scripts/sqlite_restore_drill.py fixtures/sqlite_restore_scenarios.json
+```
+
+The backup API restores through transaction 3. A main-file-only copy passes the SQLite integrity check but restores only transaction 1. A truncated backup fails to restore. The mixed fixture exits 1 for the two review cases. The guide includes a 20-minute exercise with a healthy but outdated backup.
+
 ## Validation
 
 The original companion utilities passed 13 unit tests on 5 December 2026. On 6 December, all 29 tests passed (13 original plus 16 new AD-account review tests); the AD report was generated from synthetic input. The reduced journal fixture produced its expected counts, the file-integrity demo reported `ok` then `changed`, and the synthetic CSV's repeated-login count was independently checked. Windows, networking and Splunk instructions are reference runbooks; their full environments were not re-executed during this documentation pass.
@@ -93,6 +102,8 @@ On 9 December 2026, all **95 tests passed** (74 prior plus 21 new service-health
 On 10 December 2026, all **119 tests passed** (95 prior plus 24 new service-desk triage tests) in a separate Python 3.12.16 Linux validation environment. The new report was generated from six synthetic tickets using the documented training policy; the CLI and the simulated no-action versus timely-response scenarios were verified. This is an offline AI-assisted exercise, not production ITSM integration or independent completion by the portfolio owner.
 
 On 11 December 2026, all **150 tests passed** (119 prior plus 31 new TLS-certificate tests) in a separate Linux validation environment with Python 3.12.16 and OpenSSL 3.5.10. The seven-case demonstration used real OpenSSL verification of fictional public certificates at fixed times and generated the committed JSON report. No private keys, real endpoints, production deployments or independent owner completion are claimed.
+
+On 12 December 2026, all **168 tests passed** (150 prior plus 18 backup-and-restore tests) in a separate Linux validation environment with Python 3.12.16 and SQLite 3.53.1. The three-scenario JSON report was generated from actual SQLite operations on disposable synthetic databases as part of the AI-assisted validation.
 
 ## Evidence and scope
 
