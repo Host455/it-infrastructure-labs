@@ -1,0 +1,103 @@
+{
+  "model": "allow-only-read-write",
+  "counts": {
+    "expected": 3,
+    "unexpected_allow": 1,
+    "unexpected_deny": 2
+  },
+  "requests": [
+    {
+      "id": "r-floor-read",
+      "user": "u-floor",
+      "path": "smb",
+      "action": "read",
+      "expected": "allow",
+      "decision": "allow",
+      "finding": "expected",
+      "blocked_by": [],
+      "share_granted_by": [
+        "g-share-read"
+      ],
+      "ntfs_granted_by": [
+        "g-files-edit"
+      ]
+    },
+    {
+      "id": "r-floor-smb-write",
+      "user": "u-floor",
+      "path": "smb",
+      "action": "write",
+      "expected": "allow",
+      "decision": "deny",
+      "finding": "unexpected_deny",
+      "blocked_by": [
+        "share"
+      ],
+      "share_granted_by": [],
+      "ntfs_granted_by": [
+        "g-files-edit"
+      ]
+    },
+    {
+      "id": "r-floor-local-write",
+      "user": "u-floor",
+      "path": "local",
+      "action": "write",
+      "expected": "allow",
+      "decision": "allow",
+      "finding": "expected",
+      "blocked_by": [],
+      "share_granted_by": null,
+      "ntfs_granted_by": [
+        "g-files-edit"
+      ]
+    },
+    {
+      "id": "r-ops-smb-write",
+      "user": "u-ops",
+      "path": "smb",
+      "action": "write",
+      "expected": "allow",
+      "decision": "deny",
+      "finding": "unexpected_deny",
+      "blocked_by": [
+        "ntfs"
+      ],
+      "share_granted_by": [
+        "g-share-edit"
+      ],
+      "ntfs_granted_by": []
+    },
+    {
+      "id": "r-contractor-read",
+      "user": "u-contractor",
+      "path": "smb",
+      "action": "read",
+      "expected": "deny",
+      "decision": "allow",
+      "finding": "unexpected_allow",
+      "blocked_by": [],
+      "share_granted_by": [
+        "g-share-read"
+      ],
+      "ntfs_granted_by": [
+        "g-files-read"
+      ]
+    },
+    {
+      "id": "r-visitor-write",
+      "user": "u-visitor",
+      "path": "smb",
+      "action": "write",
+      "expected": "deny",
+      "decision": "deny",
+      "finding": "expected",
+      "blocked_by": [
+        "share",
+        "ntfs"
+      ],
+      "share_granted_by": [],
+      "ntfs_granted_by": []
+    }
+  ]
+}

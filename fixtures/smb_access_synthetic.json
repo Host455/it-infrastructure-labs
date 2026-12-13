@@ -1,0 +1,25 @@
+{
+  "groups": ["g-share-read", "g-share-edit", "g-files-read", "g-files-edit"],
+  "users": {
+    "u-floor": ["g-share-read", "g-files-edit"],
+    "u-ops": ["g-share-edit", "g-files-read"],
+    "u-contractor": ["g-share-read", "g-files-read"],
+    "u-visitor": []
+  },
+  "share_allows": {
+    "g-share-read": ["read"],
+    "g-share-edit": ["read", "write"]
+  },
+  "ntfs_allows": {
+    "g-files-read": ["read"],
+    "g-files-edit": ["read", "write"]
+  },
+  "requests": [
+    {"id": "r-floor-read", "user": "u-floor", "path": "smb", "action": "read", "expected": "allow"},
+    {"id": "r-floor-smb-write", "user": "u-floor", "path": "smb", "action": "write", "expected": "allow"},
+    {"id": "r-floor-local-write", "user": "u-floor", "path": "local", "action": "write", "expected": "allow"},
+    {"id": "r-ops-smb-write", "user": "u-ops", "path": "smb", "action": "write", "expected": "allow"},
+    {"id": "r-contractor-read", "user": "u-contractor", "path": "smb", "action": "read", "expected": "deny"},
+    {"id": "r-visitor-write", "user": "u-visitor", "path": "smb", "action": "write", "expected": "deny"}
+  ]
+}
