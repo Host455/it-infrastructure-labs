@@ -1,0 +1,87 @@
+{
+  "down_interfaces": [
+    "edge-a"
+  ],
+  "lookups": [
+    {
+      "destination": "198.51.100.200",
+      "status": "selected",
+      "selected": {
+        "prefix": "198.51.100.128/25",
+        "via": "203.0.113.1",
+        "interface": "edge-b",
+        "metric": 200
+      },
+      "candidates": [
+        {
+          "prefix": "198.51.100.128/25",
+          "via": "192.0.2.1",
+          "interface": "edge-a",
+          "metric": 100,
+          "decision": "interface_down"
+        },
+        {
+          "prefix": "198.51.100.128/25",
+          "via": "203.0.113.1",
+          "interface": "edge-b",
+          "metric": 200,
+          "decision": "selected"
+        },
+        {
+          "prefix": "198.51.100.0/24",
+          "via": "203.0.113.1",
+          "interface": "edge-b",
+          "metric": 10,
+          "decision": "less_specific"
+        },
+        {
+          "prefix": "0.0.0.0/0",
+          "via": "192.0.2.1",
+          "interface": "edge-a",
+          "metric": 5,
+          "decision": "interface_down"
+        }
+      ]
+    },
+    {
+      "destination": "198.51.100.40",
+      "status": "selected",
+      "selected": {
+        "prefix": "198.51.100.0/24",
+        "via": "203.0.113.1",
+        "interface": "edge-b",
+        "metric": 10
+      },
+      "candidates": [
+        {
+          "prefix": "198.51.100.0/24",
+          "via": "203.0.113.1",
+          "interface": "edge-b",
+          "metric": 10,
+          "decision": "selected"
+        },
+        {
+          "prefix": "0.0.0.0/0",
+          "via": "192.0.2.1",
+          "interface": "edge-a",
+          "metric": 5,
+          "decision": "interface_down"
+        }
+      ]
+    },
+    {
+      "destination": "203.0.113.200",
+      "status": "no_route",
+      "selected": null,
+      "candidates": [
+        {
+          "prefix": "0.0.0.0/0",
+          "via": "192.0.2.1",
+          "interface": "edge-a",
+          "metric": 5,
+          "decision": "interface_down"
+        }
+      ]
+    }
+  ]
+}
