@@ -1,0 +1,11 @@
+{
+  "routes": [
+    {"prefix": "0.0.0.0/0", "via": "192.0.2.1", "interface": "edge-a", "metric": 5},
+    {"prefix": "198.51.100.0/24", "via": "203.0.113.1", "interface": "edge-b", "metric": 10},
+    {"prefix": "198.51.100.128/25", "via": "192.0.2.1", "interface": "edge-a", "metric": 100},
+    {"prefix": "198.51.100.128/25", "via": "203.0.113.1", "interface": "edge-b", "metric": 200},
+    {"prefix": "192.0.2.0/29", "via": null, "interface": "edge-a", "metric": 0},
+    {"prefix": "203.0.113.0/29", "via": null, "interface": "edge-b", "metric": 0}
+  ],
+  "destinations": ["198.51.100.200", "198.51.100.40", "203.0.113.200"]
+}
