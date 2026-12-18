@@ -1,0 +1,9 @@
+second,resolver,owner,rrtype
+0,branch,locator,SRV
+5,branch,dc,AAAA
+5,branch,dc,A
+35,control,locator,SRV
+35,branch,locator,SRV
+60,branch,locator,SRV
+119,branch,locator,SRV
+120,branch,locator,SRV
