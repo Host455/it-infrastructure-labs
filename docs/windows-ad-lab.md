@@ -54,6 +54,8 @@ gpresult /r
 
 ## Troubleshooting a domain join or sign-in
 
+Try the [Active Directory DNS cache lab](../ad-dns-cache/README.md) to see why a client can resolve a DC's IPv4 address yet still fail to discover the directory service after a DNS repair.
+
 1. Confirm client IP configuration, the client-to-DC network path and the DC's DNS service.
 2. Confirm that the client uses the AD DNS resolver, not an unrelated public DNS server. Check service records and domain discovery.
 3. Check domain connectivity, time synchronization and the account's status. Kerberos can fail when clocks are too far apart.
