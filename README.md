@@ -7,6 +7,7 @@ A practical, entry-level portfolio by Jils Roy: Windows Server and Active Direct
 | Case study | What it demonstrates | Evidence |
 | --- | --- | --- |
 | [Windows Server & Active Directory](docs/windows-ad-lab.md) | AD DS, user/group administration, GPO, DNS, domain join diagnostics | Training summary and reproducible validation checklist |
+| [Active Directory DNS cache lab](ad-dns-cache/README.md) | Explain why domain controller discovery still fails after an SRV repair | [Two-resolver replay](ad-dns-cache/example.md), 14 tests and a 20-minute exercise |
 | [AD account lifecycle review](docs/ad-account-audit.md) | Account hygiene, activity/expiry review, evidence validation, Python reporting | Synthetic normalized accounts, real generated JSON, 16 new tests |
 | [Linux journal integrity investigation](docs/linux-journal-triage.md) | Linux log investigation, evidence preservation and operational triage | Sanitized observation from my 2 December 2026 lab; runnable report utility |
 | [Network support runbook](docs/network-support.md) | TCP/IP, DNS, DHCP, VLAN fundamentals, connectivity troubleshooting | Reference workflow based on hands-on training |
